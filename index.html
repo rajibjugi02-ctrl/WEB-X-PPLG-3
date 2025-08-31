@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Kelas X PPLG 3</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* === Reset & Gaya Global dengan Tema Modern === */
+        :root {
+            --primary-color: #0A84FF; /* Warna biru cerah khas iOS */
+            --text-color-primary: #FFFFFF;
+            --text-color-secondary: #EBEBF599; /* Abu-abu semi-transparan */
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --blur-amount: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Lato', sans-serif;
+            color: var(--text-color-primary);
+            line-height: 1.6;
+            background: linear-gradient(135deg, #2B32B2, #141E30, #24243E);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Inter', 'Roboto', sans-serif;
+            font-weight: 700;
+        }
+
+        h1 { font-size: 3rem; color: var(--text-color-primary); }
+        h2 { font-size: 2.2rem; color: var(--text-color-primary); padding-bottom: 1rem; border-bottom: 1px solid var(--glass-border); margin-bottom: 1.5rem;}
+        h3 { font-size: 1.3rem; color: var(--text-color-primary); }
+        h4 { font-size: 1.1rem; color: var(--text-color-primary); }
+
+        /* === Header & Navigasi (Glassmorphism) === */
+        .main-header {
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--blur-amount));
+            -webkit-backdrop-filter: blur(var(--blur-amount));
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-color-primary);
+            text-decoration: none;
+        }
+        
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .main-nav a {
+            color: var(--text-color-secondary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+        }
+        
+        .main-nav a:hover {
+            color: var(--text-color-primary);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .main-nav a.active {
+            color: var(--text-color-primary);
+            background: var(--primary-color);
+        }
+        
+        /* === Gaya Kartu Glassmorphism === */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--blur-amount));
+            -webkit-backdrop-filter: blur(var(--blur-amount));
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* === Konten Halaman & Kontrol Tampilan === */
+        main {
+            padding: 2rem 0;
+        }
+
+        .page-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* === Komponen Spesifik Halaman === */
+        .hero-section {
+            text-align: center;
+            padding: 4rem 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .hero-section .motto {
+            font-size: 1.2rem;
+            font-style: normal;
+            font-weight: 400;
+            max-width: 600px;
+            margin: 1rem auto 0;
+            color: var(--text-color-secondary);
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .dashboard-card h3 {
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 0.5rem;
+        }
+        
+        .btn {
+            display: block;
+            background-color: var(--primary-color);
+            color: var(--text-color-primary);
+            text-decoration: none;
+            text-align: center;
+            padding: 0.8rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(10, 132, 255, 0.4);
+        }
+
+        /* === Gaya Halaman Lainnya === */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+            background: rgba(0,0,0,0.1);
+        }
+        
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        
+        th {
+            color: var(--text-color-primary);
+        }
+        
+        .structure-grid, .student-list {
+            display: grid;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .structure-grid {
+             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+        
+        /* === Halaman Daftar Siswa === */
+        .student-list ol {
+            columns: 2;
+            -webkit-columns: 2;
+            -moz-columns: 2;
+            list-style-position: inside;
+            padding-left: 0;
+        }
+        
+        .student-list li {
+            padding: 0.5rem;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .student-list li:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* === Halaman Galeri === */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            border-radius: 16px;
+            overflow: hidden;
+            text-align: center;
+        }
+        
+        .gallery-item img {
+            width: 100%; height: auto; display: block;
+        }
+
+        .gallery-item p {
+            padding: 1rem; font-weight: 600;
+        }
+
+        /* === Footer === */
+        .main-footer {
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-color-secondary);
+        }
+
+        /* === Responsif === */
+        @media (max-width: 768px) {
+            .main-header .container { flex-direction: column; gap: 0.5rem; }
+            .main-nav ul { flex-wrap: wrap; justify-content: center; }
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+            .student-list ol { columns: 1; -webkit-columns: 1; -moz-columns: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <a href="#" class="logo" data-page="beranda">X PPLG 3</a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="beranda">Beranda</a></li>
+                    <li><a href="#" class="nav-link" data-page="struktur">Struktur Kelas</a></li>
+                    <li><a href="#" class="nav-link" data-page="daftar-siswa">Daftar Siswa</a></li>
+                    <li><a href="#" class="nav-link" data-page="silabus">Silabus</a></li>
+                    <li><a href="#" class="nav-link" data-page="tugas">Tugas</a></li>
+                    <li><a href="#" class="nav-link" data-page="galeri">Galeri</a></li>
+                    <li><a href="#" class="nav-link" data-page="kontak">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section id="beranda" class="page-content active">
+            <div class="hero-section glass-card">
+                <h1>Markas Digital X PPLG 3</h1>
+                <p class="motto">Setiap baris kode yang kita tulis hari ini adalah fondasi untuk mahakarya kita di masa depan. Teruslah mengetik, teruslah belajar.</p>
+            </div>
+            <div class="dashboard">
+                <div class="dashboard-card glass-card"><h3>PENGUMUMAN PENTING</h3><p><strong>Perhatian:</strong> Untuk yang belum menyelesaikan tugas Web Company Profile Pribadi dari Pak Rizky, harap segera diselesaikan.</p></div>
+                <div class="dashboard-card glass-card"><h3>JADWAL TERDEKAT</h3><p><strong>Jum'at, 29 Agustus 2025</strong><br>Batas Akhir Pengumpulan Tugas Web.</p></div>
+                <div class="dashboard-card glass-card"><h3>AKSES CEPAT</h3><p>Navigasi cepat ke halaman penting untuk menunjang pembelajaran Anda.</p><a href="#" class="btn" data-page="silabus">Lihat Silabus</a></div>
+            </div>
+        </section>
+
+        <section id="struktur" class="page-content">
+            <h2>Struktur Organisasi Kelas</h2>
+            <div class="glass-card">
+                <h3>Wali Kelas</h3>
+                <div class="glass-card" style="max-width: 300px; margin: 1.5rem auto; text-align: center;"><h4>[Pak Firman Sidik]</h4><p style="color: var(--text-color-secondary);">Pembimbing & Penasihat</p></div>
+                <h3>Perangkat Kelas Inti</h3>
+                <div class="structure-grid">
+                    <div class="glass-card"><h4>Ketua Murid</h4><p>[Bagus Pambudi P]</p></div>
+                    <div class="glass-card"><h4>Wakil Ketua</h4><p>[Nadine Shahmina]</p></div>
+                    <div class="glass-card"><h4>Sekretaris I</h4><p>[Salsabilla Azahra]</p></div>
+                    <div class="glass-card"><h4>Sekretaris II</h4><p>[Rafli]</p></div>
+                    <div class="glass-card"><h4>Bendahara I</h4><p>[Faneza Putri]</p></div>
+                    <div class="glass-card"><h4>Bendahara II</h4><p>[Oktaviani Indriani]</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="daftar-siswa" class="page-content">
+            <h2>Daftar Siswa Kelas X PPLG 3</h2>
+            <div class="glass-card student-list">
+                <p>Total 45 siswa yang solid, kompak, dan siap menjadi talenta digital masa depan.</p>
+                <ol>
+                    <li>ABYAN ALFARIZI</li>
+                    <li>ALIVIA CAHAYA LUKMANA</li>
+                    <li>ANDRA NOVIAN</li>
+                    <li>ASYAH CHYNTIA DEVANTARA</li>
+                    <li>AZIZFA NURMAULIDYA</li>
+                    <li>BAGUS PAMBUDI PRIYAMBODO</li>
+                    <li>BRAMANTYO ARSYA WIJAYA</li>
+                    <li>CRISNA JULIANA</li>
+                    <li>DAVIN ALFARREL NASRULLAH</li>
+                    <li>DEMA ARYA RAMADHAN</li>
+                    <li>DON MATTEU ABIE WEWENGKANG</li>
+                    <li>FANEZA PUTRI</li>
+                    <li>FAREL AHMAD GHAISAN</li>
+                    <li>HABIB RAMADHAN</li>
+                    <li>ILHAM MUHAMAD FAHRI</li>
+                    <li>INTAN INDRAENI</li>
+                    <li>KHAIRA PUTRI MADANI</li>
+                    <li>LULU MAULIDA</li>
+                    <li>MAISIE ANZALA MARAMIS</li>
+                    <li>MUHAMAD ADITYA SAPUTRA</li>
+                    <li>MUHAMAD ANZAS ADZAHRI</li>
+                    <li>MUHAMMAD ALIF FATIR SYA'BANI</li>
+                    <li>MUHAMMAD CANDRA KUSUMA</li>
+                    <li>MUHAMMAD HAFIYZ NURHIDAYAH</li>
+                    <li>MUHAMMAD NOVAL ADIL ADHA</li>
+                    <li>MUHAMMAD RAJIB ZAHIR</li>
+                    <li>MUHAMMAD REFAN ABIENA WAFA</li>
+                    <li>MUTIA KHAMELIA</li>
+                    <li>NADINE SHAHMINA</li>
+                    <li>NAZHRIL RIZKY ALFIANSYAH</li>
+                    <li>NIKO KEANDRE ADINATA</li>
+                    <li>NUR SYIFA FAUZIAH</li>
+                    <li>OKTAVIA INDRIANI</li>
+                    <li>RAFI UDDIN</li>
+                    <li>RAFLI</li>
+                    <li>RANTY DWI OKTAVIA</li>
+                    <li>REISYA AULIAUL JANNAH</li>
+                    <li>RESTU ALFARIZHI</li>
+                    <li>REVAND AQILA AL HAFIZ</li>
+                    <li>RIZKY MAULANA</li>
+                    <li>SALSABILA AZZAHRA</li>
+                    <li>SITI ANJUN</li>
+                    <li>SITI SALWA AULIA</li>
+                    <li>SULTHAN AZZAM RIZQULLAH</li>
+                    <li>TARUNA JAYALAKSANA SUWARMAN</li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="silabus" class="page-content">
+            <h2>Silabus & Rencana Pembelajaran</h2>
+            <div class="glass-card">
+                <h4>Visi & Fokus Pembelajaran</h4>
+                <p>Sebagai keluarga X PPLG 3, fokus utama kami adalah memperdalam keahlian di bidang pengembangan web dan animasi. Kami berkomitmen untuk menguasai HTML dan CSS sebagai langkah awal menjadi developer andal, dengan bimbingan dari Bapak Rizky, Bapak Didin, dan Ibu Diah.</p>
+                <h4>Tabel Rencana Pembelajaran Produktif</h4>
+                <table>
+                    <thead><tr><th>Pertemuan</th><th>Topik Utama</th><th>Guru</th><th>Keterangan</th></tr></thead>
+                    <tbody>
+                        <tr><td>1-4</td><td>Pengenalan HTML</td><td>Pak Rizky</td><td>Memahami kerangka dasar website.</td></tr>
+                        <tr><td>5-8</td><td>Styling dengan CSS</td><td>Bu Diah</td><td>Mendesain tampilan visual.</td></tr>
+                        <tr><td>9-12</td><td>CSS Layouting: Flexbox & Grid</td><td>Pak Didin</td><td>Membangun tata letak responsif.</td></tr>
+                        <tr><td>13-16</td><td>Proyek: Web Company Profile</td><td>Pak Rizky</td><td>Menerapkan semua materi.</td></tr>
+                        <tr><td>17-18</td><td>Dasar Animasi CSS</td><td>Bu Diah</td><td>Menambahkan transisi sederhana.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="tugas" class="page-content">
+            <h2>Daftar Tugas & Proyek</h2>
+            <div class="glass-card">
+                <h3>Tugas: Website Company Profile Pribadi</h3>
+                <ul style="list-style-position: inside; padding-left: 1rem;">
+                    <li><strong>Guru:</strong> Bapak Rizky</li>
+                    <li><strong>Batas Waktu:</strong> Jum'at, 29 Agustus 2025</li>
+                    <li><strong>Deskripsi:</strong> Buat website company profile diri Anda sebagai developer pemula (min. 3 halaman) menggunakan HTML & CSS dasar.</li>
+                    <li><strong>Instruksi Pengumpulan:</strong>
+                        <ol style="padding-left: 2rem; margin-top: 0.5rem;">
+                            <li>Upload proyek ke repository baru di GitHub.</li>
+                            <li>Deploy menggunakan GitHub Pages.</li>
+                            <li>Kirimkan link repository dan link live ke Bapak Rizky.</li>
+                        </ol>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="galeri" class="page-content">
+            <h2>Galeri Karya X PPLG 3</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item glass-card"><img src="https://i.ibb.co.com/tw9RRBh6/Screenshot-2025-08-31-072620.png" alt="Proyek 1"><p>Proyek oleh: Siswa 1</p></div>
+                <div class="gallery-item glass-card"><img src="https://i.ibb.co.com/mFT09kqs/Screenshot-2025-08-31-072712.png" alt="Proyek 2"><p>Proyek oleh: Siswa 2</p></div>
+                <div class="gallery-item glass-card"><img src="https://i.ibb.co.com/N6vnjC6Z/Screenshot-2025-08-31-072738.png" alt="Proyek 3"><p>Proyek oleh: Siswa 3</p></div>
+                <div class="gallery-item glass-card"><img src="https://i.ibb.co.com/W8DZ3YR/Screenshot-2025-08-31-072803.png" alt="Proyek 4"><p>Proyek oleh: Siswa 4</p></div>
+                <div class="gallery-item glass-card"><img src="https://i.ibb.co.com/v4Cstq07/Screenshot-2025-08-31-072839.png" alt="Proyek 5"><p>Proyek oleh: Siswa 5</p></div>
+            </div>
+        </section>
+
+        <section id="kontak" class="page-content">
+            <h2>Kontak & Bantuan</h2>
+            <div class="glass-card">
+                <p>Jika mengalami kesulitan, jangan ragu untuk menghubungi guru-guru produktif kita pada jam kerja (08:00 - 16:00 WIB).</p>
+                <ul style="list-style: none; margin-top: 1rem;">
+                    <li style="margin-bottom: 1rem;"><strong>Bapak Rizky</strong><br><span style="color: var(--text-color-secondary);">WhatsApp: 0896-9875-1011 | Fokus: Proyek Web</span></li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>© 2025 - Kelas X PPLG 3. Dibuat dengan kode dan solidaritas.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link, .logo, .btn');
+            const pageContents = document.querySelectorAll('.page-content');
+
+            function showPage(pageId) {
+                if (!pageId) return;
+                
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                
+                pageContents.forEach(page => page.classList.remove('active'));
+                
+                const activePage = document.getElementById(pageId);
+                if (activePage) {
+                    activePage.classList.add('active');
+                }
+                
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.dataset.page === pageId) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    const pageId = this.dataset.page;
+                    showPage(pageId);
+                });
+            });
+
+            showPage('beranda');
+        });
+    </script>
+
+</body>
+</html>
